@@ -382,8 +382,8 @@ always @ (*)
 		12'b000010000000: begin delay12 <= delayE5; play_eight <= 1'b1; end
 		12'b000100000000: begin delay13 <= delayG5; play_nine <= 1'b1; end
 		12'b001000000000: begin delay14 <= delayC6; play_zero <= 1'b1; end
-		12'b010000000000: begin delay15 <= delayG5; play_hyphen <= 1'b1; end
-		12'b100000000000: begin delay16 <= delayE5; play_equal <= 1'b1; end
+		12'b010000000000: begin delay15 <= delayE5; play_hyphen <= 1'b1; end
+		12'b100000000000: begin delay16 <= delayG5; play_equal <= 1'b1; end
 
 		default: begin  delay5 <= delay5; delay6 <= delay6; delay7 <= delay7;
 						delay8 <= delay8; delay9 <= delay9; delay10 <= delay10;
@@ -424,13 +424,44 @@ wire [31:0] sound16 = snd16 ? 32'd10000000 : -32'd10000000;
 // wire [31:0] strum = mute ? 32'd0 : play_one ? sound5 : play_two ? sound6 : play_three ? sound7 : play_four ? sound8 : play_five ? sound9 :
 // 							play_six ? sound10 : play_seven ? sound11 : play_eight ? sound12 : play_nine ? sound13 : play_zero ? sound14 : play_hyphen ? sound15 : play_equal ? sound16 : 32'd0;
 
-wire [31:0] chord = mute ? 32'd0 : play_one ? sound5 : play_two ? sound6 : play_three ? sound7 : play_four ? sound8 : play_five ? sound9 :
-							play_six ? sound10 : play_seven ? sound11 : play_eight ? sound12 : play_nine ? sound13 : play_zero ? sound14 : play_hyphen ? sound15 : play_equal ? sound16 : 32'd0;
+// wire [31:0] chord = mute ? 32'd0 : play_one ? sound5 : play_two ? sound6 : play_three ? sound7 : play_four ? sound8 : play_five ? sound9 :
+// 							play_six ? sound10 : play_seven ? sound11 : play_eight ? sound12 : play_nine ? sound13 : play_zero ? sound14 : play_hyphen ? sound15 : play_equal ? sound16 : 32'd0;
+
+reg [31:0] chord;
+reg [31:0] strum;
+
+always @(*) begin
+	if (mute) begin
+		chord <= 32'd0;
+	end else if (play_7th) begin
+		chord <= sound1 + sound2 + sound3 + sound4;
+	end else begin
+		chord <= sound1 + sound2 + sound3;
+	end
+end
+
+
+// always @(*) begin
+// 	if (mute) strum <= 32'd0;
+// 	if (play_one) strum <= strum + sound5; else strum <= strum;
+// 	if (play_two) strum <= strum + sound6; else strum <= strum;
+// 	if (play_three) strum <= strum + sound7; else strum <= strum;
+// 	if (play_four) strum <= strum + sound8; else strum <= strum;
+// 	if (play_five) strum <= strum + sound9; else strum <= strum;
+// 	if (play_six) strum <= strum + sound10; else strum <= strum;
+// 	if (play_seven) strum <= strum + sound11; else strum <= strum;
+// 	if (play_eight) strum <= strum + sound12; else strum <= strum;
+// 	if (play_nine) strum <= strum + sound13; else strum <= strum;
+// 	if (play_zero) strum <= strum + sound14; else strum <= strum;
+// 	if (play_hyphen) strum <= strum + sound15; else strum <= strum;
+// 	if (play_equal) strum <= strum + sound16; else strum <= strum;
+// end
+
 
 assign read_audio_in			= audio_in_available & audio_out_allowed;
 
-assign left_channel_audio_out	= left_channel_audio_in + chord;
-assign right_channel_audio_out	= right_channel_audio_in + chord;
+assign left_channel_audio_out	= left_channel_audio_in + chord + strum;
+assign right_channel_audio_out	= right_channel_audio_in + chord + strum;
 assign write_audio_out			= audio_in_available & audio_out_allowed & clear_memory;
 
 /*****************************************************************************
