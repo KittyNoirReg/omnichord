@@ -1,4 +1,4 @@
-
+ 
 module DE1_SoC_Audio_Example (
 	// Inputs
 	CLOCK_50,
@@ -303,107 +303,464 @@ wire mute = (scancode == escape) || (scancode == 8'h00);
 always @(*) begin
 	clear_memory <= 1'b1;
 	case (chord_signal)
-		e_flat_major: begin delay1 <= delayDS4; delay2 <= delayG4; delay3 <= delayAS4; delay4 <= delayC3; play_7th <= 1'b0; clear_memory <= 1'b1; end
-		b_flat_major: begin delay1 <= delayAS4; delay2 <= delayD4; delay3 <= delayF4; delay4 <= delayC3; play_7th <= 1'b0; clear_memory <= 1'b1; end
-		f_major: begin delay1 <= delayF4; delay2 <= delayA4; delay3 <= delayC5; delay4 <= delayC3; play_7th <= 1'b0; clear_memory <= 1'b1; end
-		c_major: begin delay1 <= delayC4; delay2 <= delayE4; delay3 <= delayG4; delay4 <= delayC3; play_7th <= 1'b0; clear_memory <= 1'b1; end
-		g_major: begin delay1 <= delayG4; delay2 <= delayB4; delay3 <= delayD5; delay4 <= delayC3; play_7th <= 1'b0; clear_memory <= 1'b1; end
-		d_major: begin delay1 <= delayD4; delay2 <= delayFS4; delay3 <= delayA4; delay4 <= delayC3; play_7th <= 1'b0; clear_memory <= 1'b1; end
-		a_major: begin delay1 <= delayA3; delay2 <= delayCS4; delay3 <= delayE4; delay4 <= delayC3; play_7th <= 1'b0; clear_memory <= 1'b1; end
-		e_major: begin delay1 <= delayE4; delay2 <= delayGS4; delay3 <= delayB4; delay4 <= delayC3; play_7th <= 1'b0; clear_memory <= 1'b1; end
-		b_major: begin delay1 <= delayB3; delay2 <= delayDS4; delay3 <= delayFS4; delay4 <= delayC3; play_7th <= 1'b0; clear_memory <= 1'b1; end
+		e_flat_major: begin
+			delay1 <= delayDS4; delay2 <= delayG4;
+			delay3 <= delayAS4; delay4 <= delayC3; // delay4 don't care
+
+			// For strum:
+			delay5 <= delayDS3; delay6 <= delayG3; delay7 <= delayAS3;
+			delay8 <= delayDS4; delay9 <= delayG4; delay10 <= delayAS4;
+			delay11 <= delayDS5; delay12 <= delayG5; delay13 <= delayAS5;
+			delay14 <= delayDS6; delay15 <= delayG6; delay16 <= delayAS6;
+
+			play_7th <= 1'b0; clear_memory <= 1'b1;
+		end
+		b_flat_major: begin
+			delay1 <= delayAS4; delay2 <= delayD4;
+			delay3 <= delayF4; delay4 <= delayC3; // delay4 don't care
+
+			// For strum:
+			delay5 <= delayAS3; delay6 <= delayD4; delay7 <= delayF4;
+			delay8 <= delayAS4; delay9 <= delayD5; delay10 <= delayF5;
+			delay11 <= delayAS5; delay12 <= delayD6; delay13 <= delayF6;
+			delay14 <= delayAS6; delay15 <= delayD7; delay16 <= delayF7;
+
+			play_7th <= 1'b0; clear_memory <= 1'b1;
+		end
+		f_major: begin
+			delay1 <= delayF4; delay2 <= delayA4;
+			delay3 <= delayC5; delay4 <= delayC3; // delay4 don't care
+
+			// For strum:
+			delay5 <= delayF3; delay6 <= delayA3; delay7 <= delayC4;
+			delay8 <= delayF4; delay9 <= delayA4; delay10 <= delayC5;
+			delay11 <= delayF5; delay12 <= delayA5; delay13 <= delayC6;
+			delay14 <= delayF6; delay15 <= delayA6; delay16 <= delayC7;
+
+			play_7th <= 1'b0; clear_memory <= 1'b1;
+		end
+		c_major: begin
+			delay1 <= delayC4; delay2 <= delayE4;
+			delay3 <= delayG4; delay4 <= delayC3; // delay4 don't care
+
+			// For strum:
+			delay5 <= delayC3; delay6 <= delayE3; delay7 <= delayG3;
+			delay8 <= delayC4; delay9 <= delayE4; delay10 <= delayG4;
+			delay11 <= delayC5; delay12 <= delayE5; delay13 <= delayG5;
+			delay14 <= delayC6; delay15 <= delayE6; delay16 <= delayG6;
+
+			play_7th <= 1'b0; clear_memory <= 1'b1;
+		end
+		g_major: begin
+			delay1 <= delayG4; delay2 <= delayB4;
+			delay3 <= delayD5; delay4 <= delayC3; // delay4 don't care
+
+			// For strum:
+			delay5 <= delayG3; delay6 <= delayB3; delay7 <= delayD4;
+			delay8 <= delayG4; delay9 <= delayB4; delay10 <= delayD5;
+			delay11 <= delayG5; delay12 <= delayB5; delay13 <= delayD6;
+			delay14 <= delayG6; delay15 <= delayB6; delay16 <= delayD7;
+
+			play_7th <= 1'b0; clear_memory <= 1'b1;
+		end
+		d_major: begin
+			delay1 <= delayD4; delay2 <= delayFS4;
+			delay3 <= delayA4; delay4 <= delayC3; // delay4 don't care
+
+			// For strum:
+			delay5 <= delayD3; delay6 <= delayFS3; delay7 <= delayA3;
+			delay8 <= delayD4; delay9 <= delayFS4; delay10 <= delayA4;
+			delay11 <= delayD5; delay12 <= delayFS5; delay13 <= delayA5;
+			delay14 <= delayD6; delay15 <= delayFS6; delay16 <= delayA6;
+
+			play_7th <= 1'b0; clear_memory <= 1'b1;
+		end
+		a_major: begin
+			delay1 <= delayA3; delay2 <= delayCS4;
+			delay3 <= delayE4; delay4 <= delayC3; // delay4 don't care
+
+			// For strum:
+			delay5 <= delayA3; delay6 <= delayCS4; delay7 <= delayE4;
+			delay8 <= delayA4; delay9 <= delayCS5; delay10 <= delayE5;
+			delay11 <= delayA5; delay12 <= delayCS6; delay13 <= delayE6;
+			delay14 <= delayA6; delay15 <= delayCS7; delay16 <= delayE7;
+
+			play_7th <= 1'b0; clear_memory <= 1'b1;
+		end
+		e_major: begin
+			delay1 <= delayE4; delay2 <= delayGS4;
+			delay3 <= delayB4; delay4 <= delayC3; //delay4 don't care
+
+			// For strum:
+			delay5 <= delayE3; delay6 <= delayGS3; delay7 <= delayB3;
+			delay8 <= delayE4; delay9 <= delayGS4; delay10 <= delayB4;
+			delay11 <= delayE5; delay12 <= delayGS5; delay13 <= delayB5;
+			delay14 <= delayE6; delay15 <= delayGS6; delay16 <= delayB6;
+
+			play_7th <= 1'b0; clear_memory <= 1'b1;
+		end
+		b_major: begin
+			delay1 <= delayB3; delay2 <= delayDS4;
+			delay3 <= delayFS4; delay4 <= delayC3; // delay4 don't care
+
+			// For strum:
+			delay5 <= delayB3; delay6 <= delayDS4; delay7 <= delayFS4;
+			delay8 <= delayB4; delay9 <= delayDS5; delay10 <= delayFS5;
+			delay11 <= delayB5; delay12 <= delayDS6; delay13 <= delayFS6;
+			delay14 <= delayB6; delay15 <= delayDS7; delay16 <= delayG7;
+
+			play_7th <= 1'b0; clear_memory <= 1'b1;
+		end
 		
-		e_flat_minor: begin delay1 <= delayDS3; delay2 <= delayFS4; delay3 <= delayAS4; delay4 <= delayC3; play_7th <= 1'b0; clear_memory <= 1'b1; end
-		b_flat_minor: begin delay1 <= delayAS3; delay2 <= delayCS4; delay3 <= delayF4; delay4 <= delayC3; play_7th <= 1'b0; clear_memory <= 1'b1; end
-		f_minor: begin delay1 <= delayF4;	delay2 <= delayGS4; delay3 <= delayC5; delay4 <= delayC3; play_7th <= 1'b0; clear_memory <= 1'b1; end
-		c_minor: begin delay1 <= delayC4;	delay2 <= delayDS4;	delay3 <= delayG4; delay4 <= delayC3; play_7th <= 1'b0; clear_memory <= 1'b1; end
-		g_minor: begin delay1 <= delayG4;	delay2 <= delayAS4;	delay3 <= delayD5; delay4 <= delayC3; play_7th <= 1'b0; clear_memory <= 1'b1; end
-		d_minor: begin delay1 <= delayDS4; delay2 <= delayF4;	delay3 <= delayA4; delay4 <= delayC3; play_7th <= 1'b0; clear_memory <= 1'b1; end
-		a_minor: begin delay1 <= delayA3; delay2 <= delayC4; delay3 <= delayE4; delay4 <= delayC3; play_7th <= 1'b0; clear_memory <= 1'b1; end
-		e_minor: begin delay1 <= delayE4; delay2 <= delayG4; delay3 <= delayB4; delay4 <= delayC3; play_7th <= 1'b0; clear_memory <= 1'b1; end
-		b_minor: begin delay1 <= delayB3; delay2 <= delayD4; delay3 <= delayFS4; delay4 <= delayC3; play_7th <= 1'b0; clear_memory <= 1'b1; end
+		e_flat_minor: begin
+			delay1 <= delayDS3; delay2 <= delayFS4;
+			delay3 <= delayAS4; delay4 <= delayC3; // delay4 don't care
+
+			// For strum:
+			delay5 <= delayDS3; delay6 <= delayFS4; delay7 <= delayAS4;
+			delay8 <= delayDS4; delay9 <= delayFS5; delay10 <= delayAS5;
+			delay11 <= delayDS5; delay12 <= delayFS6; delay13 <= delayAS6;
+			delay14 <= delayDS6; delay15 <= delayFS7; delay16 <= delayAS7;
+
+			play_7th <= 1'b0; clear_memory <= 1'b1;
+		end
+		b_flat_minor: begin
+			delay1 <= delayAS3; delay2 <= delayCS4;
+			delay3 <= delayF4; delay4 <= delayC3; // delay4 don't care
+
+			// For strum:
+			delay5 <= delayAS3; delay6 <= delayCS4; delay7 <= delayF4;
+			delay8 <= delayAS4; delay9 <= delayCS5; delay10 <= delayF5;
+			delay11 <= delayAS5; delay12 <= delayCS6; delay13 <= delayF6;
+			delay14 <= delayAS6; delay15 <= delayCS7; delay16 <= delayF7;
+
+			play_7th <= 1'b0; clear_memory <= 1'b1;
+		end
+		f_minor: begin
+			delay1 <= delayF4; delay2 <= delayGS4;
+			delay3 <= delayC5; delay4 <= delayC3; // delay4 don't care
+
+			// For strum:
+			delay5 <= delayF3; delay6 <= delayGS3; delay7 <= delayC4;
+			delay8 <= delayF4; delay9 <= delayGS4; delay10 <= delayC5;
+			delay11 <= delayF5; delay12 <= delayGS5; delay13 <= delayC6;
+			delay14 <= delayF6; delay15 <= delayGS6; delay16 <= delayC7;
+
+			play_7th <= 1'b0; clear_memory <= 1'b1;
+		end
+		c_minor: begin
+			delay1 <= delayC4;	delay2 <= delayDS4;
+			delay3 <= delayG4; delay4 <= delayC3; // delay4 don't care
+
+			// For strum:
+			delay5 <= delayC3; delay6 <= delayDS3; delay7 <= delayG3;
+			delay8 <= delayC4; delay9 <= delayDS4; delay10 <= delayG4;
+			delay11 <= delayC5; delay12 <= delayDS5; delay13 <= delayG5;
+			delay14 <= delayC6; delay15 <= delayDS6; delay16 <= delayG6;
+
+			play_7th <= 1'b0; clear_memory <= 1'b1;
+		end
+		g_minor: begin
+			delay1 <= delayG4; delay2 <= delayAS4;
+			delay3 <= delayD5; delay4 <= delayC3; // delay4 don't care
+
+			// For strum:
+			delay5 <= delayG3; delay6 <= delayAS3; delay7 <= delayD4;
+			delay8 <= delayG4; delay9 <= delayAS4; delay10 <= delayD5;
+			delay11 <= delayG5; delay12 <= delayAS5; delay13 <= delayD6;
+			delay14 <= delayG6; delay15 <= delayAS6; delay16 <= delayD7;
+
+			play_7th <= 1'b0; clear_memory <= 1'b1;
+		end
+		d_minor: begin
+			delay1 <= delayDS4; delay2 <= delayF4;
+			delay3 <= delayA4; delay4 <= delayC3; // delay4 don't care
+
+			// For strum:
+			delay5 <= delayDS3; delay6 <= delayF3; delay7 <= delayA3;
+			delay8 <= delayDS4; delay9 <= delayF4; delay10 <= delayA4;
+			delay11 <= delayDS5; delay12 <= delayF5; delay13 <= delayA5;
+			delay14 <= delayDS6; delay15 <= delayF6; delay16 <= delayA6;
+
+			play_7th <= 1'b0; clear_memory <= 1'b1;
+		end
+		a_minor: begin
+			delay1 <= delayA3; delay2 <= delayC4;
+			delay3 <= delayE4; delay4 <= delayC3; // delay4 don't care
+
+			// For strum:
+			delay5 <= delayA3; delay6 <= delayC4; delay7 <= delayE4;
+			delay8 <= delayA4; delay9 <= delayC5; delay10 <= delayE5;
+			delay11 <= delayA5; delay12 <= delayC6; delay13 <= delayE6;
+			delay14 <= delayA6; delay15 <= delayC7; delay16 <= delayE7;
+
+			play_7th <= 1'b0; clear_memory <= 1'b1;
+		end
+		e_minor: begin
+			delay1 <= delayE4; delay2 <= delayG4;
+			delay3 <= delayB4; delay4 <= delayC3; // delay4 don't care
+
+			// For strum:
+			delay5 <= delayE3; delay6 <= delayG3; delay7 <= delayB3;
+			delay8 <= delayE4; delay9 <= delayG4; delay10 <= delayB4;
+			delay11 <= delayE5; delay12 <= delayG5; delay13 <= delayB5;
+			delay14 <= delayE6; delay15 <= delayG6; delay16 <= delayB6;
+
+			play_7th <= 1'b0; clear_memory <= 1'b1;
+		end
+		b_minor: begin
+			delay1 <= delayB3; delay2 <= delayD4;
+			delay3 <= delayFS4; delay4 <= delayC3; // delay4 don't care
+
+			// For strum:
+			delay5 <= delayB3; delay6 <= delayD4; delay7 <= delayFS4;
+			delay8 <= delayB4; delay9 <= delayD5; delay10 <= delayFS5;
+			delay11 <= delayB5; delay12 <= delayD6; delay13 <= delayFS6;
+			delay14 <= delayB6; delay15 <= delayD7; delay16 <= delayFS7;
+
+			play_7th <= 1'b0; clear_memory <= 1'b1;
+		end
 		
-		e_flat_7th: begin delay1 <= delayDS3; delay2 <= delayG3; delay3 <= delayAS3; delay4 <= delayCS4; play_7th <= 1'b1; clear_memory <= 1'b1; end
-		b_flat_7th: begin delay1 <= delayAS3; delay2 <= delayD4; delay3 <= delayF4; delay4 <= delayGS4; play_7th <= 1'b1; clear_memory <= 1'b1; end
-		f_7th: begin delay1 <= delayF3; delay2 <= delayA3; delay3 <= delayC4; delay4 <= delayDS4; play_7th <= 1'b1; clear_memory <= 1'b1; end
-		c_7th: begin delay1 <= delayC3; delay2 <= delayE3; delay3 <= delayG3; delay4 <= delayAS3; play_7th <= 1'b1; clear_memory <= 1'b1; end
-		g_7th: begin delay1 <= delayG3; delay2 <= delayB3; delay3 <= delayD4; delay4 <= delayF4; play_7th <= 1'b1; clear_memory <= 1'b1; end
-		d_7th: begin delay1 <= delayD3; delay2 <= delayFS3; delay3 <= delayA3; delay4 <= delayC4; play_7th <= 1'b1; clear_memory <= 1'b1; end
-		a_7th: begin delay1 <= delayA3; delay2 <= delayCS4; delay3 <= delayE4; delay4 <= delayG4; play_7th <= 1'b1; clear_memory <= 1'b1; end
-		e_7th: begin delay1 <= delayE3; delay2 <= delayGS3; delay3 <= delayB3; delay4 <= delayD4; play_7th <= 1'b1; clear_memory <= 1'b1; end
-		b_7th: begin delay1 <= delayB3; delay2 <= delayDS4; delay3 <= delayFS4; delay4 <= delayA4; play_7th <= 1'b1; clear_memory <= 1'b1; end
+		e_flat_7th: begin
+			delay1 <= delayDS3; delay2 <= delayG3;
+			delay3 <= delayAS3; delay4 <= delayCS4;
+
+			// For strum:
+			delay5 <= delayDS3; delay6 <= delayG3; delay7 <= delayAS3; delay8 <= delayCS4;
+			delay9 <= delayDS4; delay10 <= delayG4; delay11 <= delayAS4; delay12 <= delayCS5;
+			delay13 <= delayDS5; delay14 <= delayG5; delay15 <= delayAS5; delay16 <= delayCS6;
+
+			play_7th <= 1'b1; clear_memory <= 1'b1;
+		end
+		b_flat_7th: begin
+			delay1 <= delayAS3; delay2 <= delayD4;
+			delay3 <= delayF4; delay4 <= delayGS4;
+
+			// For strum:
+			delay5 <= delayAS3; delay6 <= delayD4; delay7 <= delayF4; delay8 <= delayGS4;
+			delay9 <= delayAS4; delay10 <= delayD5; delay11 <= delayF5; delay12 <= delayGS5;
+			delay13 <= delayAS5; delay14 <= delayD6; delay15 <= delayF6; delay16 <= delayGS6;
+
+			play_7th <= 1'b1; clear_memory <= 1'b1;
+		end
+		f_7th: begin
+			delay1 <= delayF3; delay2 <= delayA3;
+			delay3 <= delayC4; delay4 <= delayDS4;
+
+			// For strum:
+			delay5 <= delayF3; delay6 <= delayA3; delay7 <= delayC4; delay8 <= delayDS4;
+			delay9 <= delayF4; delay10 <= delayA4; delay11 <= delayC5; delay12 <= delayDS5;
+			delay13 <= delayF5; delay14 <= delayA5; delay15 <= delayC6; delay16 <= delayDS6;
+
+			play_7th <= 1'b1; clear_memory <= 1'b1;
+		end
+		c_7th: begin
+			delay1 <= delayC3; delay2 <= delayE3;
+			delay3 <= delayG3; delay4 <= delayAS3;
+
+			// For strum:
+			delay5 <= delayC3; delay6 <= delayE3; delay7 <= delayG3; delay8 <= delayAS3;
+			delay9 <= delayC4; delay10 <= delayE4; delay11 <= delayG4; delay12 <= delayAS4;
+			delay13 <= delayC5; delay14 <= delayE5; delay15 <= delayG5; delay16 <= delayAS5;
+
+			play_7th <= 1'b1; clear_memory <= 1'b1;
+		end
+		g_7th: begin
+			delay1 <= delayG3; delay2 <= delayB3;
+			delay3 <= delayD4; delay4 <= delayF4;
+
+			// For strum:
+			delay5 <= delayG3; delay6 <= delayB3; delay7 <= delayD4; delay8 <= delayF4;
+			delay9 <= delayG4; delay10 <= delayB4; delay11 <= delayD5; delay12 <= delayF5;
+			delay13 <= delayG5; delay14 <= delayB5; delay15 <= delayD6; delay16 <= delayF6;
+
+			play_7th <= 1'b1; clear_memory <= 1'b1;
+		end
+		d_7th: begin
+			delay1 <= delayD3; delay2 <= delayFS3;
+			delay3 <= delayA3; delay4 <= delayC4;
+
+			// For strum:
+			delay5 <= delayD3; delay6 <= delayFS3; delay7 <= delayA3; delay8 <= delayC4;
+			delay9 <= delayD4; delay10 <= delayFS4; delay11 <= delayA4; delay12 <= delayC5;
+			delay13 <= delayD5; delay14 <= delayFS5; delay15 <= delayA5; delay16 <= delayC6;
+
+			play_7th <= 1'b1; clear_memory <= 1'b1;
+		end
+		a_7th: begin
+			delay1 <= delayA3; delay2 <= delayCS4;
+			delay3 <= delayE4; delay4 <= delayG4;
+
+			// For strum:
+			delay5 <= delayA3; delay6 <= delayCS4; delay7 <= delayE4; delay8 <= delayG4;
+			delay9 <= delayA4; delay10 <= delayCS5; delay11 <= delayE5; delay12 <= delayG5;
+			delay13 <= delayA5; delay14 <= delayCS6; delay15 <= delayE6; delay16 <= delayG6;
+
+			play_7th <= 1'b1; clear_memory <= 1'b1;
+		end
+		e_7th: begin
+			delay1 <= delayE3; delay2 <= delayGS3;
+			delay3 <= delayB3; delay4 <= delayD4;
+
+			// For strum:
+			delay5 <= delayE3; delay6 <= delayGS3; delay7 <= delayB3; delay8 <= delayD4;
+			delay9 <= delayE4; delay10 <= delayGS4; delay11 <= delayB4; delay12 <= delayD5;
+			delay13 <= delayE5; delay14 <= delayGS5; delay15 <= delayB5; delay16 <= delayD6;
+
+			play_7th <= 1'b1; clear_memory <= 1'b1;
+		end
+		b_7th: begin
+			delay1 <= delayB3; delay2 <= delayDS4;
+			delay3 <= delayFS4; delay4 <= delayA4;
+
+			// For strum:
+			delay5 <= delayB3; delay6 <= delayDS4; delay7 <= delayFS4; delay8 <= delayA4;
+			delay9 <= delayB4; delay10 <= delayDS5; delay11 <= delayFS5; delay12 <= delayA5;
+			delay13 <= delayB5; delay14 <= delayDS6; delay15 <= delayFS6; delay16 <= delayA6;
+
+			play_7th <= 1'b1; clear_memory <= 1'b1;
+		end
 
 		// transpose
-		d_flat_major: begin delay1 <= delayCS3; delay2 <= delayF3; delay3 <= delayGS3; delay4 <= delayC3; play_7th <= 1'b0; clear_memory <= 1'b1; end
-		f_sharp_major: begin delay1 <= delayFS3; delay2 <= delayAS3; delay3 <= delayCS4; delay4 <= delayC3; play_7th <= 1'b0; clear_memory <= 1'b1; end
-		a_flat_major: begin delay1 <= delayGS3; delay2 <= delayC4; delay3 <= delayDS4; delay4 <= delayC3; play_7th <= 1'b0; clear_memory <= 1'b1; end
+		d_flat_major: begin
+			delay1 <= delayCS3; delay2 <= delayF3;
+			delay3 <= delayGS3; delay4 <= delayC3; // delay4 don't care
 
-		d_flat_minor: begin delay1 <= delayCS3; delay2 <= delayE3; delay3 <= delayGS3; delay4 <= delayC3; play_7th <= 1'b0; clear_memory <= 1'b1; end
-		f_sharp_minor: begin delay1 <= delayFS3; delay2 <= delayA3; delay3 <= delayCS4; delay4 <= delayC3; play_7th <= 1'b0; clear_memory <= 1'b1; end
-		a_flat_minor: begin delay1 <= delayGS3; delay2 <= delayB3; delay3 <= delayDS4; delay4 <= delayC3; play_7th <= 1'b0; clear_memory <= 1'b1; end
+			// For strum:
+			delay5 <= delayCS3; delay6 <= delayF3; delay7 <= delayGS3;
+			delay8 <= delayCS4; delay9 <= delayF4; delay10 <= delayGS4;
+			delay11 <= delayCS5; delay12 <= delayF5; delay13 <= delayGS5;
+			delay14 <= delayCS6; delay15 <= delayF6; delay16 <= delayGS6;
 
-		d_flat_7th: begin delay1 <= delayCS3; delay2 <= delayF3; delay3 <= delayGS3; delay4 <= delayB3; play_7th <= 1'b1; clear_memory <= 1'b1; end
-		f_sharp_7th: begin delay1 <= delayFS3; delay2 <= delayAS3; delay3 <= delayCS4; delay4 <= delayE4; play_7th <= 1'b1; clear_memory <= 1'b1; end
-		a_flat_7th: begin delay1 <= delayGS3; delay2 <= delayC4; delay3 <= delayDS4; delay4 <= delayFS4; play_7th <= 1'b1; clear_memory <= 1'b1; end
+			play_7th <= 1'b0; clear_memory <= 1'b1;
+		end
+		f_sharp_major: begin
+			delay1 <= delayFS3; delay2 <= delayAS3;
+			delay3 <= delayCS4; delay4 <= delayC3; // delay4 don't care
+
+			// For strum:
+			delay5 <= delayFS3; delay6 <= delayAS3; delay7 <= delayCS4;
+			delay8 <= delayFS4; delay9 <= delayAS4; delay10 <= delayCS5;
+			delay11 <= delayFS5; delay12 <= delayAS5; delay13 <= delayCS6;
+			delay14 <= delayFS6; delay15 <= delayAS6; delay16 <= delayCS7;
+
+			play_7th <= 1'b0; clear_memory <= 1'b1;
+		end
+		a_flat_major: begin
+			delay1 <= delayGS3; delay2 <= delayC4;
+			delay3 <= delayDS4; delay4 <= delayC3; // delay4 don't care
+
+			// For strum:
+			delay5 <= delayGS3; delay6 <= delayC4; delay7 <= delayDS4;
+			delay8 <= delayGS4; delay9 <= delayC5; delay10 <= delayDS5;
+			delay11 <= delayGS5; delay12 <= delayC6; delay13 <= delayDS6;
+			delay14 <= delayGS6; delay15 <= delayC7; delay16 <= delayDS7;
+
+			play_7th <= 1'b0; clear_memory <= 1'b1;
+		end
+
+		d_flat_minor: begin
+			delay1 <= delayCS3; delay2 <= delayE3;
+			delay3 <= delayGS3; delay4 <= delayC3; // delay4 don't care
+
+			// For strum:
+			delay5 <= delayCS3; delay6 <= delayE3; delay7 <= delayGS3;
+			delay8 <= delayCS4; delay9 <= delayE4; delay10 <= delayGS4;
+			delay11 <= delayCS5; delay12 <= delayE5; delay13 <= delayGS5;
+			delay14 <= delayCS6; delay15 <= delayE6; delay16 <= delayGS6;
+
+			play_7th <= 1'b0; clear_memory <= 1'b1;
+		end
+		f_sharp_minor: begin
+			delay1 <= delayFS3; delay2 <= delayA3;
+			delay3 <= delayCS4; delay4 <= delayC3;
+
+			// For strum:
+			delay5 <= delayFS3; delay6 <= delayA3; delay7 <= delayCS4;
+			delay8 <= delayFS4; delay9 <= delayA4; delay10 <= delayCS5;
+			delay11 <= delayFS5; delay12 <= delayA5; delay13 <= delayCS6;
+			delay14 <= delayFS6; delay15 <= delayA6; delay16 <= delayCS7;
+
+			play_7th <= 1'b0; clear_memory <= 1'b1;
+		end
+		a_flat_minor: begin
+			delay1 <= delayGS3; delay2 <= delayB3;
+			delay3 <= delayDS4; delay4 <= delayC3;
+
+			// For strum:
+			delay5 <= delayGS3; delay6 <= delayB3; delay7 <= delayDS4;
+			delay8 <= delayGS4; delay9 <= delayB4; delay10 <= delayDS5;
+			delay11 <= delayGS5; delay12 <= delayB5; delay13 <= delayDS6;
+			delay14 <= delayGS6; delay15 <= delayB6; delay16 <= delayDS7;
+
+			play_7th <= 1'b0; clear_memory <= 1'b1;
+		end
+
+		d_flat_7th: begin
+			delay1 <= delayCS3; delay2 <= delayF3;
+			delay3 <= delayGS3; delay4 <= delayB3;
+
+			// For strum:
+			delay5 <= delayCS3; delay6 <= delayF3; delay7 <= delayGS3; delay8 <= delayB3;
+			delay9 <= delayCS4; delay10 <= delayF4; delay11 <= delayGS4; delay12 <= delayB4;
+			delay13 <= delayCS5; delay14 <= delayF5; delay15 <= delayGS5; delay16 <= delayB5;
+
+			play_7th <= 1'b1; clear_memory <= 1'b1;
+		end
+		f_sharp_7th: begin
+			delay1 <= delayFS3; delay2 <= delayAS3;
+			delay3 <= delayCS4; delay4 <= delayE4;
+
+			// For strum:
+			delay5 <= delayFS3; delay6 <= delayAS3; delay7 <= delayCS4; delay8 <= delayE4;
+			delay9 <= delayFS4; delay10 <= delayAS4; delay11 <= delayCS5; delay12 <= delayE5;
+			delay13 <= delayFS5; delay14 <= delayAS5; delay15 <= delayCS6; delay16 <= delayE6;
+
+			play_7th <= 1'b1; clear_memory <= 1'b1;
+		end
+		a_flat_7th: begin
+			delay1 <= delayGS3; delay2 <= delayC4;
+			delay3 <= delayDS4; delay4 <= delayFS4;
+
+			// For strum:
+			delay5 <= delayGS3; delay6 <= delayC4; delay7 <= delayDS4; delay8 <= delayFS4;
+			delay9 <= delayGS4; delay10 <= delayC5; delay11 <= delayDS5; delay12 <= delayFS5;
+			delay13 <= delayGS5; delay14 <= delayC6; delay15 <= delayDS6; delay16 <= delayFS6;
+
+			play_7th <= 1'b1; clear_memory <= 1'b1;
+		end
 		
-		default: begin delay1 <= delay1; delay2 <= delay2; delay3 <= delay3; delay4 <= delay4; clear_memory <= 1'b0; end
+		default: begin
+			delay1 <= delay1; delay2 <= delay2; delay3 <= delay3; delay4 <= delay4;
+			delay5 <= delay5; delay6 <= delay6; delay7 <= delay7; delay8 <= delay8;
+			delay9 <= delay9; delay10 <= delay10; delay11 <= delay11; delay12 <= delay12;
+			delay13 <= delay13; delay14 <= delay14; delay15 <= delay15; delay16 <= delay16;
+			clear_memory <= 1'b0;
+		end
 	endcase
 end
 
 
-
-// always @ (*) begin
-// 	delay5 <= (strum_signal[0] ? delayC3 : delay5);
-//    play_one <= (strum_signal[0] ? 1'b1 : 1'b0);
-// 	delay6 <= (strum_signal[1] ? delayE3 : delay6); play_two <= (strum_signal[1] ? 1'b1 : 1'b0);
-// 	delay7 <= (strum_signal[2] ? delayG3 : delay7); play_three <= (strum_signal[2] ? 1'b1 : 1'b0);
-// 	delay8 <= (strum_signal[3] ? delayC4 : delay8); play_four <= (strum_signal[3] ? 1'b1 : 1'b0);
-// 	delay9 <= (strum_signal[4] ? delayE4 : delay9); play_five <= (strum_signal[4] ? 1'b1 : 1'b0);
-// 	delay10 <= (strum_signal[5] ? delayG4 : delay10); play_six <= (strum_signal[5] ? 1'b1 : 1'b0);
-// 	delay11 <= (strum_signal[6] ? delayC5 : delay11); play_seven <= (strum_signal[6] ? 1'b1 : 1'b0);
-// 	delay12 <= (strum_signal[7] ? delayE5 : delay12); play_eight <= (strum_signal[7] ? 1'b1 : 1'b0);
-// 	delay13 <= (strum_signal[8] ? delayG5 : delay13); play_nine <= (strum_signal[8] ? 1'b1 : 1'b0);
-// 	delay14 <= (strum_signal[9] ? delayC6 : delay14); play_zero <= (strum_signal[9] ? 1'b1 : 1'b0);
-// 	delay15 <= (strum_signal[10] ? delayG5 : delay15); play_hyphen <= (strum_signal[10] ? 1'b1 : 1'b0);
-// 	delay16 <= (strum_signal[11] ? delayE5 : delay16); play_equal <= (strum_signal[11] ? 1'b1 : 1'b0);
-// end
+always @(*) begin
+    play_one    = strum_signal[0];
+    play_two    = strum_signal[1];
+    play_three  = strum_signal[2];
+    play_four   = strum_signal[3];
+    play_five   = strum_signal[4];
+    play_six    = strum_signal[5];
+    play_seven  = strum_signal[6];
+    play_eight  = strum_signal[7];
+    play_nine   = strum_signal[8];
+    play_zero   = strum_signal[9];
+    play_hyphen = strum_signal[10];
+    play_equal  = strum_signal[11];
+end
 
 
-
-always @ (*)
-	case (strum_signal)
-		12'b000000000001: begin delay5 <= delayC3; play_one <= 1'b1; end
-		12'b000000000010: begin delay6 <= delayE3; play_two <= 1'b1; end
-		12'b000000000100: begin delay7 <= delayG3; play_three <= 1'b1; end
-		12'b000000001000: begin delay8 <= delayC4; play_four <= 1'b1; end
-		12'b000000010000: begin delay9 <= delayE4; play_five <= 1'b1; end
-		12'b000000100000: begin delay10 <= delayG4; play_six <= 1'b1; end
-		12'b000001000000: begin delay11 <= delayC5; play_seven <= 1'b1; end
-		12'b000010000000: begin delay12 <= delayE5; play_eight <= 1'b1; end
-		12'b000100000000: begin delay13 <= delayG5; play_nine <= 1'b1; end
-		12'b001000000000: begin delay14 <= delayC6; play_zero <= 1'b1; end
-		12'b010000000000: begin delay15 <= delayE5; play_hyphen <= 1'b1; end
-		12'b100000000000: begin delay16 <= delayG5; play_equal <= 1'b1; end
-
-		default: begin  delay5 <= delay5; delay6 <= delay6; delay7 <= delay7;
-						delay8 <= delay8; delay9 <= delay9; delay10 <= delay10;
-						delay11 <= delay11; delay12 <= delay12; delay13 <= delay13;
-						delay14 <= delay14; delay15 <= delay15; delay16 <= delay16;
-						play_one <= 1'b0; play_two <= 1'b0; play_three <= 1'b0; play_four <= 1'b0;
-						play_five <= 1'b0; play_six <= 1'b0; play_seven <= 1'b0; play_eight <= 1'b0;
-						play_nine <= 1'b0; play_zero <= 1'b0; play_hyphen <= 1'b0; play_equal <= 1'b0;
-				end
-	endcase
-
-
-
-		
-		
 wire [31:0] sound1 = snd1 ? 32'd10000000 : -32'd10000000;
 wire [31:0] sound2 = snd2 ? 32'd10000000 : -32'd10000000;
 wire [31:0] sound3 = snd3 ? 32'd10000000 : -32'd10000000;
 wire [31:0] sound4 = snd4 ? 32'd10000000 : -32'd10000000;
-
 
 wire [31:0] sound5 = snd5 ? 32'd10000000 : -32'd10000000;
 wire [31:0] sound6 = snd6 ? 32'd10000000 : -32'd10000000;
@@ -419,43 +776,26 @@ wire [31:0] sound15 = snd15 ? 32'd10000000 : -32'd10000000;
 wire [31:0] sound16 = snd16 ? 32'd10000000 : -32'd10000000;
 
 
-
-// wire [31:0] chord = mute ? 32'd0 : play_7th ? (sound1 + sound2 + sound3 + sound4) : (sound1 + sound2 + sound3);
-// wire [31:0] strum = mute ? 32'd0 : play_one ? sound5 : play_two ? sound6 : play_three ? sound7 : play_four ? sound8 : play_five ? sound9 :
-// 							play_six ? sound10 : play_seven ? sound11 : play_eight ? sound12 : play_nine ? sound13 : play_zero ? sound14 : play_hyphen ? sound15 : play_equal ? sound16 : 32'd0;
-
-// wire [31:0] chord = mute ? 32'd0 : play_one ? sound5 : play_two ? sound6 : play_three ? sound7 : play_four ? sound8 : play_five ? sound9 :
-// 							play_six ? sound10 : play_seven ? sound11 : play_eight ? sound12 : play_nine ? sound13 : play_zero ? sound14 : play_hyphen ? sound15 : play_equal ? sound16 : 32'd0;
-
-reg [31:0] chord;
+wire [31:0] chord = mute ? 32'd0 : play_7th ? (sound1 + sound2 + sound3 + sound4) : (sound1 + sound2 + sound3);
 reg [31:0] strum;
 
 always @(*) begin
-	if (mute) begin
-		chord <= 32'd0;
-	end else if (play_7th) begin
-		chord <= sound1 + sound2 + sound3 + sound4;
-	end else begin
-		chord <= sound1 + sound2 + sound3;
+	strum = 32'd0;
+	if (!mute) begin
+		if (play_one) strum = strum + sound5;
+		if (play_two) strum = strum + sound6;
+		if (play_three) strum = strum + sound7;
+		if (play_four) strum = strum + sound8;
+		if (play_five) strum = strum + sound9;
+		if (play_six) strum = strum + sound10;
+		if (play_seven) strum = strum + sound11;
+		if (play_eight) strum = strum + sound12;
+		if (play_nine) strum = strum + sound13;
+		if (play_zero) strum = strum + sound14;
+		if (play_hyphen) strum = strum + sound15;
+		if (play_equal) strum = strum + sound16;
 	end
 end
-
-
-// always @(*) begin
-// 	if (mute) strum <= 32'd0;
-// 	if (play_one) strum <= strum + sound5; else strum <= strum;
-// 	if (play_two) strum <= strum + sound6; else strum <= strum;
-// 	if (play_three) strum <= strum + sound7; else strum <= strum;
-// 	if (play_four) strum <= strum + sound8; else strum <= strum;
-// 	if (play_five) strum <= strum + sound9; else strum <= strum;
-// 	if (play_six) strum <= strum + sound10; else strum <= strum;
-// 	if (play_seven) strum <= strum + sound11; else strum <= strum;
-// 	if (play_eight) strum <= strum + sound12; else strum <= strum;
-// 	if (play_nine) strum <= strum + sound13; else strum <= strum;
-// 	if (play_zero) strum <= strum + sound14; else strum <= strum;
-// 	if (play_hyphen) strum <= strum + sound15; else strum <= strum;
-// 	if (play_equal) strum <= strum + sound16; else strum <= strum;
-// end
 
 
 assign read_audio_in			= audio_in_available & audio_out_allowed;
